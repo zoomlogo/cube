@@ -1,13 +1,11 @@
 #include "vec.hpp"
+#include "camera.hpp"
 
 int main() {
-    Vec3 vec(1, 1, 1);
-    vec.print();
+    Camera camera(640, 480);
+    camera.print();
 
-    (3 * vec).print();
-    ((vec + vec) * vec).print();
-    vec.normalized().print();
-    cross(vec, vec).print();
+    camera.screen2world(*new Vec3()).print();
 
     return 0;
 }

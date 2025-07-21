@@ -8,6 +8,5 @@ project(cube)
 include_directories(src)
 
 add_library(vec src/vec.cpp)
-add_library(camera src/camera.cpp)
-add_executable(cube src/main.cpp)
-target_link_libraries(cube vec camera)
+add_executable(cube src/main.cpp src/camera.cpp)
+target_link_libraries(cube vec)
