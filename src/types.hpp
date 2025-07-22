@@ -2,6 +2,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#define FEPS 0.0000001
+
 typedef std::int8_t   i8;
 typedef std::int16_t i16;
 typedef std::int32_t i32;

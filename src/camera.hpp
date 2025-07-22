@@ -14,11 +14,15 @@ private:
     f32 width;  // screen width in world view
     f32 height;  // screen height in world view
 
-    // TODO world 2 screen precompute
     // screen to world
     Vec3 s2w_x_direction;
     Vec3 s2w_y_direction;
     Vec3 s2w_origin;
+
+    // world to screen
+    f32 w2s_det1;
+    f32 w2s_det2;
+    f32 w2s_det3;
 
     void precompute(usize screen_width, usize screen_height);
 public:
