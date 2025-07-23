@@ -2,7 +2,7 @@
 #include <cmath>
 
 #include "types.hpp"
-#include "vec.hpp"
+#include "linalg.hpp"
 #include "camera.hpp"
 
 void Camera::precompute(usize screen_width, usize screen_height) {
@@ -28,7 +28,7 @@ Camera::Camera(usize screen_width, usize screen_height)
       direction(Vec3(0, 0, -1)),
       screen_x_direction(Vec3(1, 0, 0)),
       fov(90.f),
-      zNear(6.f),
+      zNear(4.f),
       aspect_ratio(screen_width / (f32) screen_height) {
         precompute(screen_width, screen_height);
 }
@@ -50,11 +50,10 @@ void Camera::print() const {
 }
 
 Vec3 Camera::world2screen(const Vec3 &coords) const {
+    // TODO full camera stuff
     Vec3 xyz_ = coords - s2w_origin;
 
-    if (std::fabsf(w2s_det1) < FEPS) return Vec3(0, 0, -1);
-
-    if (xyz_.x * w2s_det2 + xyz_.y * w2s_det3 == xyz_.z * w2s_det1)
+    if (std::fabsf(xyz_.x * w2s_det2 + xyz_.y * w2s_det3 - xyz_.z * w2s_det1) < FEPS)
         return 1 / w2s_det1 * Vec3(
             xyz_.x * s2w_y_direction.y - xyz_.y * s2w_y_direction.x,
             xyz_.y * s2w_x_direction.x - xyz_.x * s2w_x_direction.y

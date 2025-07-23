@@ -1,8 +1,8 @@
-#include <iostream>
+#include <print>
 #include <cmath>
 
 #include "types.hpp"
-#include "vec.hpp"
+#include "vec3.hpp"
 
 // constructors
 Vec3::Vec3() : x(0.f), y(0.f), z(0.f) {}
@@ -12,7 +12,7 @@ Vec3::Vec3(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
 
 // basics
 void Vec3::print() const {
-    std::cout << "Vec3(" << x << ", " << y << ", " << z << ")\n";
+    std::println("Vec3({}, {}, {})", x, y, z);
 }
 // arithmetic
 Vec3 Vec3::operator+(const Vec3 &other) const {
