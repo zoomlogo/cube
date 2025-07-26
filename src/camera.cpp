@@ -1,8 +1,9 @@
+#include <print>
 #include <iostream>
 #include <cmath>
 
 #include "types.hpp"
-#include "linalg.hpp"
+#include "linalg/linalg.hpp"
 #include "camera.hpp"
 
 void Camera::precompute(usize screen_width, usize screen_height) {
@@ -11,7 +12,7 @@ void Camera::precompute(usize screen_width, usize screen_height) {
 
         // screen to world
         s2w_x_direction = screen_x_direction;
-        s2w_y_direction = cross(screen_x_direction, direction);
+        s2w_y_direction = Vec3::cross(screen_x_direction, direction);
         s2w_origin = position + zNear * direction;
         s2w_origin = s2w_origin - width / 2 * s2w_x_direction - height / 2 * s2w_y_direction;
         s2w_x_direction = s2w_x_direction * width / screen_width;
@@ -50,8 +51,8 @@ void Camera::print() const {
 }
 
 Vec3 Camera::world2screen(const Vec3 &coords) const {
-    // TODO full camera stuff
-    Vec3 xyz_ = coords - s2w_origin;
+    f32 zP = Vec3::dot(coords - position, direction);
+    Vec3 xyz_ = (zNear / zP) * (coords - position) + position - s2w_origin;
 
     if (std::fabsf(xyz_.x * w2s_det2 + xyz_.y * w2s_det3 - xyz_.z * w2s_det1) < FEPS)
         return 1 / w2s_det1 * Vec3(
@@ -65,8 +66,8 @@ Vec3 Camera::world2screen(const Vec3 &coords) const {
 Vec3 Camera::screen2world(const Vec3 &coords) const {
     Vec3 xy = Vec3(coords.x + .5f, coords.y + .5f, 1);
     return Vec3(
-        dot(Vec3(s2w_x_direction.x, s2w_y_direction.x, s2w_origin.x), xy),
-        dot(Vec3(s2w_x_direction.y, s2w_y_direction.y, s2w_origin.y), xy),
-        dot(Vec3(s2w_x_direction.z, s2w_y_direction.z, s2w_origin.z), xy)
+        Vec3::dot(Vec3(s2w_x_direction.x, s2w_y_direction.x, s2w_origin.x), xy),
+        Vec3::dot(Vec3(s2w_x_direction.y, s2w_y_direction.y, s2w_origin.y), xy),
+        Vec3::dot(Vec3(s2w_x_direction.z, s2w_y_direction.z, s2w_origin.z), xy)
     );
 }

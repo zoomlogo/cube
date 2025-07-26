@@ -36,7 +36,7 @@ Vec4 Vec4::operator/(const Vec4 &other) const {
 
 // length / norm
 f32 Vec4::length() const {
-    return std::sqrtf(dot(*this, *this));
+    return std::sqrtf(Vec4::dot(*this, *this));
 }
 
 Vec4 Vec4::normalized() const {
@@ -49,6 +49,6 @@ Vec4 operator*(f32 t, const Vec4 &vec) {
     return Vec4(t * vec.x, t * vec.y, t * vec.z, t * vec.w);
 }
 
-f32 dot(const Vec4 &a, const Vec4 &b) {
+f32 Vec4::dot(const Vec4 &a, const Vec4 &b) {
     return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 }

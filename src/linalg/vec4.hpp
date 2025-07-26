@@ -27,8 +27,10 @@ public:
     // length / norm
     f32 length() const;
     Vec4 normalized() const;
+
+    // static methods
+    static f32 dot(const Vec4 &a, const Vec4 &b);
 };
 
-// vector operations
+// scalar-vector multiplication
 Vec4 operator*(f32 t, const Vec4 &vec);
-f32 dot(const Vec4 &a, const Vec4 &b);

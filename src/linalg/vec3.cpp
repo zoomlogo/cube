@@ -34,7 +34,7 @@ Vec3 Vec3::operator/(const Vec3 &other) const {
 
 // length / norm
 f32 Vec3::length() const {
-    return std::sqrtf(dot(*this, *this));
+    return std::sqrtf(Vec3::dot(*this, *this));
 }
 
 Vec3 Vec3::normalized() const {
@@ -47,11 +47,11 @@ Vec3 operator*(f32 w, const Vec3 &vec) {
     return Vec3(w * vec.x, w * vec.y, w * vec.z);
 }
 
-f32 dot(const Vec3 &a, const Vec3 &b) {
+f32 Vec3::dot(const Vec3 &a, const Vec3 &b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-Vec3 cross(const Vec3 &a, const Vec3 &b) {
+Vec3 Vec3::cross(const Vec3 &a, const Vec3 &b) {
     return Vec3(
         a.y * b.z - a.z * b.y,
         a.z * b.x - a.x * b.z,

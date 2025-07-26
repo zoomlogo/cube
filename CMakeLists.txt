@@ -20,8 +20,8 @@ else()
     find_package(SDL3 REQUIRED CONFIG REQUIRED COMPONENTS SDL3-shared)
 endif()
 
-include_directories(src src/linalg)
+include_directories(src)
 
-add_library(linalg src/linalg/vec3.cpp)
+add_library(linalg src/linalg/vec3.cpp src/linalg/vec4.cpp src/linalg/mat4.cpp)
 add_executable(cube src/main.cpp src/camera.cpp)
 target_link_libraries(cube PRIVATE linalg SDL3::SDL3)

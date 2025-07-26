@@ -1,5 +1,7 @@
-#include "linalg.hpp"
+#include "linalg/linalg.hpp"
 #include "camera.hpp"
+#include <cmath>
+#include <print>
 
 #define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
@@ -39,6 +41,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
 
 SDL_AppResult SDL_AppIterate(void *appstate) {
     const double now = ((double) SDL_GetTicks()) / 1000.0;
+    SDL_SetRenderDrawColorFloat(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE_FLOAT);
     SDL_RenderClear(renderer);
 
     SDL_SetRenderDrawColorFloat(renderer, 0, 1, 0, SDL_ALPHA_OPAQUE_FLOAT);
@@ -48,6 +51,8 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
             SDL_RenderPoint(renderer, xy.x, xy.y);
         }
     }
+
+    SDL_RenderPresent(renderer);
 
     return SDL_APP_CONTINUE;
 }

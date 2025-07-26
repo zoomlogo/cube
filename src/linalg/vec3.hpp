@@ -24,9 +24,11 @@ public:
     // length / norm
     f32 length() const;
     Vec3 normalized() const;
+
+    // static methods
+    static f32 dot(const Vec3 &a, const Vec3 &b);
+    static Vec3 cross(const Vec3 &a, const Vec3 &b);
 };
 
-// vector operations
+// scalar-vector multiplication
 Vec3 operator*(f32 w, const Vec3 &vec);
-f32 dot(const Vec3 &a, const Vec3 &b);
-Vec3 cross(const Vec3 &a, const Vec3 &b);

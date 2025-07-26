@@ -1,6 +1,6 @@
 #pragma once
 #include "types.hpp"
-#include "vec3.hpp"
+#include "linalg/linalg.hpp"
 
 class Camera {
 private:
