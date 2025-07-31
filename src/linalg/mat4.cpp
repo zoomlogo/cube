@@ -139,6 +139,17 @@ Vec4 Mat4::operator*(const Vec4 &other) const {
     return vec;
 }
 
+Vec3 Mat4::operator*(const Vec3 &other) const {
+    Vec4 vec{};
+    std::array<Vec4, 4> rws = Mat4::rows(*this);
+    Vec4 other4{other};
+    vec.x = Vec4::dot(other4, rws[0]);
+    vec.y = Vec4::dot(other4, rws[1]);
+    vec.z = Vec4::dot(other4, rws[2]);
+    vec.w = Vec4::dot(other4, rws[3]);
+    return (1 / vec.w) * Vec3(vec.x, vec.y, vec.z);
+}
+
 // matrix operations
 Mat4 Mat4::T() const {
     std::array<Vec4, 4> rws = Mat4::rows(*this);

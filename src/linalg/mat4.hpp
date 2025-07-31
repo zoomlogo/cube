@@ -34,6 +34,7 @@ public:
     // matmul
     Mat4 operator*(const Mat4 &other) const;
     Vec4 operator*(const Vec4 &other) const;
+    Vec3 operator*(const Vec3 &other) const;
 
     // matrix operations
     Mat4 T() const;
